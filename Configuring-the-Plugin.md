@@ -59,12 +59,16 @@ icon-info:
   # Icon for a town if they are the capital of the nation. Icon must be a valid image URL.
   # Put 'default' to use the town icon image.
   capital-icon: default
+  # Icon for an outpost claim that will appear at the location of outpost spawns. Icon must be a valid image URL.
+  # Put 'default' to use the town icon image.
+  # Put 'empty' to not place icons at outposts.
+  outpost-icon: default
   # Height of the icon
   icon-height: 35
   # Width of the icon
   icon-width: 35
 # Do not touch!!!
-config-version: 0.5
+config-version: 0.55
 ```
 
 </details>
@@ -75,7 +79,7 @@ The `update-period` property is how often the render task will execute. The rend
 
 The fill style properties affect the visual aspect of the claim and style of how the claim is drawn. Both `fill-color` and `stroke-color` only accept hexadecimal values. Please feel free to mess around with the fill-style to see what looks best for you.
 
-The last set of properties is the icon info. Each icon is essentially just a picture, so you can use any picture that you think will make a good icon. All you need is a valid URL for the image. Please keep in mind that if you're using an URL that has `https`, that the security certificate is not expired. If it is, the image will not work (and errors will show up in console). 
+The last set of properties is the icon info. Each icon is essentially just a picture, so you can use any picture that you think will make a good icon. All you need is a valid URL for the image. Please keep in mind that if you're using an URL that has `https`, that the security certificate is not expired. If it is, the image will not work (and errors will show up in console). The nation and outpost icons both have a default value of `default` which uses the `town-icon` image. If you do not want outpost icons to appear at the outpost spawns, you can specify `empty` for the `outpost-icon` property.
 
 All in all, the config should be very user-friendly, and please don't be afraid to mess around with the values to see which ones you like. Most (all except one) config values do not affect performance and only affect visuals. 
 
@@ -91,10 +95,20 @@ The `click_tooltip.html` file is used to generate the information every time you
 <!--
 Placeholders:
 %town% = Town Name
-%nation% = Nation Name (it exists or empty)
+%nation% = Nation Name (if it exists or empty)
+%nationstatus% = If capital, "Capital of [Nation]", otherwise "Member of [Nation]" or empty if not in nation.
 %mayor% = Name of Mayor
+%board% = Town Board
+%founded% = Formatted date of when the town was founded.
 %rank_{rank name}% = Comma-separated list of residents that have the specified town rank or "None" if none exist.
-%residents% Comma-separated list of all residents in the town or none
+%residentcount% = Number of residents in the town.
+%residents% = Comma-separated list of all residents in the town or none
+%residentdisplaynames% = Comma-separated list of resident display names if resident online or town formatted names if offline.
+
+If economy is enabled:
+%tax% = Town Tax
+%upkeep% = Town Upkeep
+%bank% = Cached Town Balance
 
 %pvp% = Boolean (true/false) whether pvp is enabled in the town
 %firespread% = Whether firespread is enabled in the town
@@ -128,10 +142,20 @@ Placeholders:
 <!--
 Placeholders:
 %town% = Town Name
-%nation% = Nation Name (it exists or empty)
+%nation% = Nation Name (if it exists or empty)
+%nationstatus% = If capital, "Capital of [Nation]", otherwise "Member of [Nation]" or empty if not in nation.
 %mayor% = Name of Mayor
-%rank_{rank name}% = Comma-separated list of residents that have the specified town rank.
-%residents% Comma-separated list of all residents in the town
+%board% = Town Board
+%founded% = Formatted date of when the town was founded.
+%rank_{rank name}% = Comma-separated list of residents that have the specified town rank or "None" if none exist.
+%residentcount% = Number of residents in the town.
+%residents% = Comma-separated list of all residents in the town or none
+%residentdisplaynames% = Comma-separated list of resident display names if resident online or town formatted names if offline.
+
+If economy is enabled:
+%tax% = Town Tax
+%upkeep% = Town Upkeep
+%bank% = Cached Town Balance
 
 %pvp% = Boolean (true/false) whether pvp is enabled in the town
 %firespread% = Whether firespread is enabled in the town
@@ -150,10 +174,22 @@ The files also accept a few placeholders described in the files themselves and h
 | --- | --- | --- |
 | `%town%` | The town name. | `%town%` -> `TestTown` |
 | `%nation%` or `(%nation%)` | Name of the nation the town being rendered is in. If the town is not in a nation, the placeholder will be empty. | Town `test` belongs to `Antartica`. `%nation%` -> `Antartica`. The town `abc` does not have a nation. `%nation%` -> ` `. If the placeholder is `(%nation%)`, and the town does not have a nation, then the parentheses will also be replaced. E.g. for `abc`, `(%nation%)` -> ` `.  |
+| `%nationstatus%` | Returns the relationship of the town with its nation. | If town is capital: `%nationstatus%` -> `Capital of [Nation]`. If town is a member of a nation: `%nationstatus%` -> `Member of [Nation]`. If town doesn't have a nation: `%nationstatus%` -> ` `. |
 | `%mayor%` | Name of the town's mayor | `%mayor%` -> `Steve` |
+| `%board%` | Town Board. | E.g. town's board is "Hello world!". `%board%` -> `Hello World!` |
+| `%founded%` | Formatted date of when town was founded. | E.g. town was founded October 28, 2020. `%founded%` -> `Oct 28 2020` |
+| `%residentcount%` | Number of residents in the town. | E.g. town has 26 residents. `%residentcounts%` -> `26` |
 | `%residents%` | Comma-separated list of all residents in the town.| `%residents%` -> `Steve, Alex, Notch` | 
+| `%residentdisplaynames%` | Comma-separated list of resident display names if resident online or town formatted names if offline. | `%residentdisplaynames%` -> `Count Von Bob, Jester Notch` |
 | `%rank_{rank name}` | Comma-separated list of all residents with the rank specified. | `%rank_assistant%` -> `Bob, Charlie` |
 | `%pvp%` | Whether PVP is enabled in the town. | `%pvp%` -> `true` or `%pvp%` -> `false` |
 | `%firespread%` | Whether fire-spread is enabled in the town. | `%firespread%` -> `true` or `%firespread%` -> `false` |
 | `%mobs%` | Whether mobs are allowed to spawn in the town. | `%mobs%` -> `true` or `%mobs%` -> `false` |
 | `%explosions%` | Whether explosions are toggled in the town. | `%explosions%` -> `true` or `%explosions%` -> `false` |
+
+Some placeholders require that economy to be enabled:
+| Placeholder | Description | Example Replacement |
+| --- | --- | --- |
+| `%tax%` | The town tax. | E.g. 5% town tax. `%tax%` -> `5%` |
+| `%upkeep%` | Town Upkeep. | E.g. Town upkeep is 500, currency format is $. %upkeep% -> `$5` |
+| `%bank%` | Cached Town Balance. Towny updates the balances every 5-10 minutes. | E.g. town has $10. `%bank%` -> `$10` |
