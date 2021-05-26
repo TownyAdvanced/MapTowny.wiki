@@ -191,5 +191,5 @@ Some placeholders require that economy to be enabled:
 | Placeholder | Description | Example Replacement |
 | --- | --- | --- |
 | `%tax%` | The town tax. | E.g. 5% town tax. `%tax%` -> `5%` |
-| `%upkeep%` | Town Upkeep. | E.g. Town upkeep is 500, currency format is $. %upkeep% -> `$5` |
+| `%upkeep%` | Town Upkeep. | E.g. Town upkeep is 500, currency format is $. `%upkeep%` -> `$5` |
 | `%bank%` | Cached Town Balance. Towny updates the balances every 5-10 minutes. | E.g. town has $10. `%bank%` -> `$10` |
