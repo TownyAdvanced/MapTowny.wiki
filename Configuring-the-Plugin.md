@@ -50,6 +50,12 @@ fill-style:
   stroke-opacity: 1.0
   # Use specified nation color as the stroke color instead?
   use-nation-color-stroke: false
+  # Use specified town color as the fill color instead?
+  # This option will take priority over the 'use-nation-color-fill' option if it is enabled.
+  use-town-color-fill: false
+  # Use specified town color as the stroke color instead?
+  # This option will take priority over the 'use-nation-color-stroke' option if it is enabled.
+  use-town-color-stroke: false
 
 # Icon Properties:
 # Icons are placed at the center of a town's homeblock.
@@ -70,7 +76,7 @@ icon-info:
   # Width of the icon
   icon-width: 35
 # Do not touch!!!
-config-version: 0.6
+config-version: 1.0
 ```
 
 </details>
