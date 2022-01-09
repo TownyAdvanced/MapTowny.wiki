@@ -1,8 +1,8 @@
 ## Dependencies:
-Pl3xMap-Towny uses [jitpack.io](https://jitpack.io/) to host the JAR package.
+MapTowny uses [jitpack.io](https://jitpack.io/) to host the JAR package.
 
-If you're building a plugin that utilizes the Pl3xMap-Towny API, it is highly recommended you use a build tool such as [Maven](https://maven.apache.org/) or [Gradle](https://gradle.org/).
-The Pl3xMap-Towny dependency is the full jar of the plugin and also has two transitive dependencies: Towny, and Pl3xMap.
+If you're building a plugin that utilizes the MapTowny API, it is highly recommended you use a build tool such as [Maven](https://maven.apache.org/) or [Gradle](https://gradle.org/).
+The MapTowny dependency is the full jar of the plugin and also has several transitive dependencies including Towny.
 
 If you are using maven, add the following to your `pom.xml`:
 ```xml
@@ -35,11 +35,11 @@ dependencies {
 ## Events
 The plugin has two events available to use: `MapReloadEvent` and `WorldRenderTownEvent`. 
 
-### [MapReloadEvent](https://github.com/silverwolfg11/Pl3xMap-Towny/blob/main/src/main/java/me/silverwolfg11/pl3xmaptowny/events/MapReloadEvent.java)
+### [MapReloadEvent](https://github.com/TownyAdvanced/MapTowny/blob/main/src/main/java/me/silverwolfg11/maptowny/events/MapReloadEvent.java)
 
 This event is called when the plugin is reloaded. The event is purely informative to notify other plugins when this plugin is reloaded. One thing this event can be used for is re-adding custom tooltip replacements. Tooltip replacements reset every time the PlexMap-Towny plugin reloads, so your plugin should listen to this event and re-register custom replacements if they exist.
 
-### [WorldRenderTownEvent](https://github.com/silverwolfg11/Pl3xMap-Towny/blob/main/src/main/java/me/silverwolfg11/pl3xmaptowny/events/WorldRenderTownEvent.java)
+### [WorldRenderTownEvent](https://github.com/TownyAdvanced/MapTowny/blob/main/src/main/java/me/silverwolfg11/maptowny/events/WorldRenderTownEvent.java)
 This event is called whenever the plugin renders a town on the map per world. **This event is called asynchronously**. Two primary uses of this event are either cancelling this event to prevent the town from being rendered in a specific world or modifying the marker options for the town claim. Cancelling the event means that the town claim will not be rendered, the town outpost icons for that world will not be rendered, and the town homeblock icon will not be rendered (if the homeblock is in that world). The marker options for the specific event will only apply to the town area claims and not any of the town icons.
 
 ## Tooltip Replacements
@@ -51,6 +51,6 @@ Some things to keep in mind:
 * Replacements are ran synchronously, so all Bukkit API is safe to access.
 
 ## Misc Methods
-* `MapLayer TownyLayerManager#getTownyWorldLayerProvider(String worldName)`: Gets the layer provider that the Pl3xMap-Towny plugin uses for the certain world.
+* `MapLayer TownyLayerManager#getTownyWorldLayerProvider(String worldName)`: Gets the layer provider that the MapTowny plugin uses for the certain world.
 * `TownyLayerManager#unregisterReplacement(String key)`: Unregister a tooltip replacement.
 
