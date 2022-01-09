@@ -14,9 +14,9 @@ If you are using maven, add the following to your `pom.xml`:
 </repositories>
 ...
 <dependency>
-    <groupId>com.github.silverwolfg11</groupId>
-    <artifactId>Pl3xMap-Towny</artifactId>
-    <version>v1.0.0-alpha-3</version>
+    <groupId>com.github.TownyAdvanced</groupId>
+    <artifactId>MapTowny</artifactId>
+    <version>v2.0.0-BETA-1</version>
 </dependency>
 ```
 
@@ -28,7 +28,7 @@ repositories {
 }
 // ...
 dependencies {
-    implementation 'com.github.silverwolfg11:Pl3xMap-Towny:v1.0.0-alpha-3'
+    implementation 'com.github.TownyAdvanced:MapTowny:v2.0.0-BETA-1'
 }
 ```
 
@@ -51,6 +51,6 @@ Some things to keep in mind:
 * Replacements are ran synchronously, so all Bukkit API is safe to access.
 
 ## Misc Methods
-* `SimpleLayerProvider TownyLayerManager#getTownyWorldLayerProvider(String worldName)`: Gets the layer provider that the Pl3xMap-Towny plugin uses for the certain world.
+* `MapLayer TownyLayerManager#getTownyWorldLayerProvider(String worldName)`: Gets the layer provider that the Pl3xMap-Towny plugin uses for the certain world.
 * `TownyLayerManager#unregisterReplacement(String key)`: Unregister a tooltip replacement.
 
