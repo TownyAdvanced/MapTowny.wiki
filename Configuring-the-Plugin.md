@@ -1,5 +1,5 @@
 # Configuring the Plugin
-After running the plugin once, there will be three files in the plugin's directory (`/plugins/Pl3xMap-Towny`): `config.yml`, `click_tooltip.html`, and `hover_tooltip.html`. Each one will be discussed in more detail below. You do not need to stop the server to make changes to any of the files. Simply make changes to a file(s), save the file(s), and then execute `/pl3xmaptowny reload` (with the correct permissions). 
+After running the plugin once, there will be three files in the plugin's directory (`/plugins/MapTowny`): `config.yml`, `click_tooltip.html`, and `hover_tooltip.html`. Each one will be discussed in more detail below. You do not need to stop the server to make changes to any of the files. Simply make changes to a file(s), save the file(s), and then execute `/maptowny reload` (with the correct permissions). 
 
 ## Config.yml
 The config contains all of the settings for rendering a town claim. Any changes to the config file should be verified with a YAML validator (such as [this](https://codebeautify.org/yaml-validator)). If an incorrect value is entered, the plugin will spit out an error in console and resort to using the default value. Only the most important properties will be discussed on this page.
@@ -26,7 +26,7 @@ layer:
   # Should the layer be invisible by default?
   default-hidden: false
   # Layer Priority.
-  # Don't need to touch this unless other Pl3xMap add-ons are interfering with the layer.
+  # Don't need to touch this unless other web-map add-ons are interfering with the layer.
   layer-priority: 5
   # The z-index on which the layer will display.
   # Decrease if you want the layer to be more blended in with the map.
