@@ -1,23 +1,22 @@
 ## Dependencies:
-<!-- 
-MapTowny uses [jitpack.io](https://jitpack.io/) to host the JAR package.
+MapTowny uses [Glare](https://github.com/darbyjack)'s repository to host the JAR package.
 
 If you're building a plugin that utilizes the MapTowny API, it is highly recommended you use a build tool such as [Maven](https://maven.apache.org/) or [Gradle](https://gradle.org/).
-The MapTowny dependency is the full jar of the plugin and also has several transitive dependencies including Towny.
+The MapTowny dependency is ONLY the API portion of MapTowny.
 
 If you are using maven, add the following to your `pom.xml`:
 ```xml
-<repositories>
+  <repositories>
     <repository>
-         <id>jitpack.io</id>
-         <url>https://jitpack.io</url>
+      <id>glaremasters repo</id>
+      <url>https://repo.glaremasters.me/repository/towny/</url>
     </repository>
-</repositories>
+  </repositories>
 ...
 <dependency>
-    <groupId>com.github.TownyAdvanced</groupId>
-    <artifactId>MapTowny</artifactId>
-    <version>v2.0.0-BETA-1</version>
+    <groupId>me.silverwolfg11</groupId>
+    <artifactId>maptowny-api</artifactId>
+    <version>2.0.0-BETA-2</version>
 </dependency>
 ```
 
@@ -25,15 +24,15 @@ For gradle, add the following to your `build.gradle`:
 ```gradle
 // ...
 repositories {
-    maven { url 'https://jitpack.io' }
+    maven { url 'https://repo.glaremasters.me/repository/towny/' }
 }
 // ...
 dependencies {
-    implementation 'com.github.TownyAdvanced:MapTowny:v2.0.0-BETA-1'
+    implementation 'me.silverwolfg11:maptowny-api:2.0.0-BETA-2'
 }
 ```
--->
-MapTowny will soon be hosted on an accessible repository.
+
+**You will also need to add [Towny](https://github.com/TownyAdvanced/Towny/wiki/TownyAPI) as a dependency in order to use the MapTowny dependency.**
 
 ## Events
 The plugin has two events available to use: `MapReloadEvent` and `WorldRenderTownEvent`. 
