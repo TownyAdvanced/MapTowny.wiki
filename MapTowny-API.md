@@ -16,7 +16,7 @@ If you are using maven, add the following to your `pom.xml`:
 <dependency>
     <groupId>me.silverwolfg11</groupId>
     <artifactId>maptowny-api</artifactId>
-    <version>2.0.0-BETA-2</version>
+    <version>2.0.0</version>
 </dependency>
 ```
 
