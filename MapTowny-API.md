@@ -28,7 +28,7 @@ repositories {
 }
 // ...
 dependencies {
-    implementation 'me.silverwolfg11:maptowny-api:2.0.0-BETA-2'
+    implementation 'me.silverwolfg11:maptowny-api:2.0.0'
 }
 ```
 
