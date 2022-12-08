@@ -107,6 +107,8 @@ Placeholders:
 %nationstatus% = If capital, "Capital of [Nation]", otherwise "Member of [Nation]" or empty if not in nation.
 %mayor% = Name of Mayor
 %board% = Town Board
+%public% = "true" or "false" whether the town is public.
+%peaceful% = "true" or "false" whether the town is peaceful.
 %founded% = Formatted date of when the town was founded.
 %rank_{rank name}% = Comma-separated list of residents that have the specified town rank or "None" if none exist.
 %residentcount% = Number of residents in the town.
@@ -154,6 +156,8 @@ Placeholders:
 %nationstatus% = If capital, "Capital of [Nation]", otherwise "Member of [Nation]" or empty if not in nation.
 %mayor% = Name of Mayor
 %board% = Town Board
+%public% = "true" or "false" whether the town is public.
+%peaceful% = "true" or "false" whether the town is peaceful.
 %founded% = Formatted date of when the town was founded.
 %rank_{rank name}% = Comma-separated list of residents that have the specified town rank or "None" if none exist.
 %residentcount% = Number of residents in the town.
@@ -185,6 +189,8 @@ The files also accept a few placeholders described in the files themselves and h
 | `%nationstatus%` | Returns the relationship of the town with its nation. | If town is capital: `%nationstatus%` -> `Capital of [Nation]`. If town is a member of a nation: `%nationstatus%` -> `Member of [Nation]`. If town doesn't have a nation: `%nationstatus%` -> ` `. |
 | `%mayor%` | Name of the town's mayor | `%mayor%` -> `Steve` |
 | `%board%` | Town Board. | E.g. town's board is "Hello world!". `%board%` -> `Hello World!` |
+| `%public%` | Whether the town is public. | `%public%` -> `true` or `%public%` -> `false` |
+| `%peaceful%` | Whether the town is peaceful. | `%peaceful%` -> `true` or `%peaceful%` -> `false` | 
 | `%founded%` | Formatted date of when town was founded. | E.g. town was founded October 28, 2020. `%founded%` -> `Oct 28 2020` |
 | `%residentcount%` | Number of residents in the town. | E.g. town has 26 residents. `%residentcounts%` -> `26` |
 | `%residents%` | Comma-separated list of all residents in the town.| `%residents%` -> `Steve, Alex, Notch` | 
