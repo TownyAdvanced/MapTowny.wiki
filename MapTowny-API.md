@@ -1,5 +1,5 @@
 ## Javadoc
-The Javadoc for the API is [available here](https://javadoc.jitpack.io/com/github/TownyAdvanced/MapTowny/v2.0.1/javadoc/).
+The Javadoc for the API is [available here](https://javadoc.jitpack.io/com/github/TownyAdvanced/MapTowny/v2.1.0/javadoc/).
 
 ## Dependencies:
 MapTowny uses [Glare](https://github.com/darbyjack)'s repository and [Jitpack](https://jitpack.io/) to host the JAR package.
@@ -20,7 +20,7 @@ If you are using maven, add the following to your `pom.xml`:
 <dependency>
     <groupId>me.silverwolfg11</groupId>
     <artifactId>maptowny-api</artifactId>
-    <version>2.0.1</version>
+    <version>2.1.0</version>
 </dependency>
 ```
 
@@ -32,11 +32,11 @@ repositories {
 }
 // ...
 dependencies {
-    implementation 'me.silverwolfg11:maptowny-api:2.0.1'
+    implementation 'me.silverwolfg11:maptowny-api:2.1.0'
 }
 ```
 
-[Click here if you want to see how to use Jitpack instead.](https://jitpack.io/#TownyAdvanced/MapTowny/v2.0.1)
+[Click here if you want to see how to use Jitpack instead.](https://jitpack.io/#TownyAdvanced/MapTowny/v2.1.0)
 
 **You will also need to add [Towny](https://github.com/TownyAdvanced/Towny/wiki/TownyAPI) as a dependency in order to use the MapTowny dependency.**
 
