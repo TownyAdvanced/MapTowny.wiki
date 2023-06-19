@@ -1,5 +1,5 @@
 ## Javadoc
-The Javadoc for the API is [available here](https://javadoc.jitpack.io/com/github/TownyAdvanced/MapTowny/v2.1.0/javadoc/).
+The Javadoc for the API is [available here](https://javadoc.jitpack.io/com/github/TownyAdvanced/MapTowny/v2.2.0/javadoc/).
 
 ## Dependencies:
 MapTowny uses [Glare](https://github.com/darbyjack)'s repository and [Jitpack](https://jitpack.io/) to host the JAR package.
@@ -20,7 +20,7 @@ If you are using maven, add the following to your `pom.xml`:
 <dependency>
     <groupId>me.silverwolfg11</groupId>
     <artifactId>maptowny-api</artifactId>
-    <version>2.1.0</version>
+    <version>2.2.0</version>
 </dependency>
 ```
 
@@ -48,7 +48,7 @@ The plugin has two events available to use: `MapReloadEvent` and `WorldRenderTow
 This event is called when the plugin is reloaded. The event is purely informative to notify other plugins when this plugin is reloaded. One thing this event can be used for is re-adding custom tooltip replacements. Tooltip replacements reset every time the MapTowny plugin reloads, so your plugin should listen to this event and re-register custom replacements if they exist.
 
 ### [WorldRenderTownEvent](https://github.com/TownyAdvanced/MapTowny/blob/main/maptowny-api/src/main/java/me/silverwolfg11/maptowny/events/WorldRenderTownEvent.java)
-This event is called whenever the plugin renders a town on the map per world. **This event is called asynchronously**. Two primary uses of this event are either cancelling this event to prevent the town from being rendered in a specific world or modifying the marker options for the town claim. Cancelling the event means that the town claim will not be rendered, the town outpost icons for that world will not be rendered, and the town homeblock icon will not be rendered (if the homeblock is in that world). The marker options for the specific event will only apply to the town area claims and not any of the town icons.
+This event is called whenever the plugin renders a town on the map per world. **This event is called asynchronously**. Two primary uses of this event are either cancelling this event to prevent the town from being rendered in a specific world or modifying the marker options for the town claim. Cancelling the event means that the town claim will not be rendered, the town outpost icons for that world will not be rendered, and the town homeblock icon will not be rendered (if the homeblock is in that world). The marker options for the specific event will apply to the claim areas and the icons.
 
 ## Tooltip Replacements
 To register custom tooltip replacements, you will need to use `LayerManager#registerReplacement(String key, Function<Town, String> function)`. To get the current LayerManager, simply call the `getLayerManager()` method on the MapTowny plugin object (after casting it to the `MapTownyPlugin` interface). The `registerReplacement()` method takes in a key which is essentially the text that you want to replace (e.g. "%mayor%"), and a function that is for replacing the text based on the current town being rendered. The replacements are registered for both the click tooltip, and the hover tooltip text.
